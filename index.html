@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SJR | All In One Tools</title>
+<style>
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#101014;
+  color:white;
+}
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 8%;
+  border-bottom:1px solid #80652d;
+}
+.logo {
+  font-size:32px;
+  font-weight:bold;
+  color:#e8c46a;
+  letter-spacing:4px;
+}
+nav a {
+  color:white;
+  text-decoration:none;
+  margin-left:20px;
+}
+nav a:hover {color:#e8c46a}
+.hero {
+  text-align:center;
+  padding:75px 20px;
+  background:linear-gradient(135deg,#17151b,#292015);
+}
+.hero h1 {
+  color:#e8c46a;
+  font-size:42px;
+}
+.hero p {color:#ccc}
+button {
+  background:#d9ad4e;
+  color:#17120a;
+  border:0;
+  padding:12px 20px;
+  border-radius:7px;
+  cursor:pointer;
+  font-weight:bold;
+}
+button:hover {background:#f2d487}
+section {padding:35px 8%}
+h2 {color:#e8c46a}
+.tools {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:20px;
+}
+.card {
+  background:#211f25;
+  border:1px solid #66532d;
+  border-radius:12px;
+  padding:22px;
+}
+.card h3 {color:#e8c46a}
+input,textarea {
+  width:100%;
+  padding:12px;
+  margin:8px 0;
+  border:1px solid #80652d;
+  border-radius:6px;
+  background:#17151b;
+  color:white;
+}
+footer {
+  text-align:center;
+  padding:25px;
+  color:#c6ad73;
+  border-top:1px solid #66532d;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">SJR</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#tools">Tools</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<div class="hero" id="home">
+  <h1>SJR ALL IN ONE TOOLS</h1>
+  <p>Everything you need, in one place.</p>
+  <a href="#tools"><button>Explore Tools</button></a>
+</div>
+
+<section id="tools">
+  <h2>Our Tools</h2>
+  <div class="tools">
+
+    <div class="card">
+      <h3>Calculator</h3>
+      <input id="num1" type="number" placeholder="First number">
+      <input id="num2" type="number" placeholder="Second number">
+      <button onclick="calculate('+')">+</button>
+      <button onclick="calculate('-')">-</button>
+      <button onclick="calculate('*')">×</button>
+      <button onclick="calculate('/')">÷</button>
+      <p id="result">Result: 0</p>
+    </div>
+
+    <div class="card">
+      <h3>Text Counter</h3>
+      <textarea id="myText" placeholder="Type your text here..."
+      oninput="countText()"></textarea>
+      <p id="count">Words: 0 | Characters: 0</p>
+    </div>
+
+    <div class="card">
+      <h3>Education</h3>
+      <p>Learning resources coming soon.</p>
+    </div>
+
+    <div class="card">
+      <h3>Image Tools</h3>
+      <p>Image tools coming soon.</p>
+    </div>
+
+  </div>
+</section>
+
+<section id="about">
+  <h2>About SJR</h2>
+  <p>SJR is an all-in-one platform designed to make everyday digital tasks easier.</p>
+</section>
+
+<footer>
+  © 2026 SJR. All Rights Reserved.
+  <p>Designed with Royal Excellence.</p>
+</footer>
+
+<script>
+function calculate(operator) {
+  const a = Number(document.getElementById("num1").value);
+  const b = Number(document.getElementById("num2").value);
+  let answer;
+
+  if (operator === "+") answer = a + b;
+  if (operator === "-") answer = a - b;
+  if (operator === "*") answer = a * b;
+  if (operator === "/") {
+    if (b === 0) {
+      document.getElementById("result").textContent =
+        "Cannot divide by zero";
+      return;
+    }
+    answer = a / b;
+  }
+
+  document.getElementById("result").textContent =
+    "Result: " + answer;
+}
+
+function countText() {
+  const text = document.getElementById("myText").value;
+  const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+  document.getElementById("count").textContent =
+    "Words: " + words + " | Characters: " + text.length;
+}
+</script>
+
+</body>
+</html>
